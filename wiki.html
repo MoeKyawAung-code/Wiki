@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Moe Kyaw Aung — Professional Profile Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&family=Noto+Sans+Myanmar&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cy:#00FFFF;--go:#FFD700;--pu:#9B59B6;--dk:#050c18;
+  --bg:#07111f;--card:rgba(8,22,45,0.9);--border:rgba(0,255,255,0.12);
+  --glow:0 0 18px rgba(0,255,255,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dk);color:#bcd8f0;font-family:'Rajdhani',sans-serif;line-height:1.7;}
+
+/* ── BG GRID ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,255,.025) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1;}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(160deg,rgba(0,10,30,.98) 0%,rgba(0,30,60,.9) 100%);
+  border-bottom:1px solid var(--border);
+  padding:3rem 0;
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:'WIKI';
+  position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+  font-family:'Orbitron',monospace;font-size:8rem;font-weight:900;
+  color:rgba(0,255,255,.03);letter-spacing:-.02em;pointer-events:none;
+}
+.h-inner{display:flex;gap:2.5rem;align-items:center;flex-wrap:wrap;}
+.avatar{
+  width:110px;height:110px;border-radius:4px;
+  background:linear-gradient(135deg,#001830,#002a50);
+  border:2px solid rgba(0,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;flex-shrink:0;
+  box-shadow:var(--glow);
+  position:relative;overflow:hidden;
+}
+.avatar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(0,255,255,.08));
+}
+.h-info{}
+.h-code{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:.25em;color:rgba(0,255,255,.4);text-transform:uppercase;margin-bottom:.3rem;}
+.h-name{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#fff;letter-spacing:.04em;line-height:1.1;}
+.h-name span{color:var(--cy);}
+.h-role{font-size:1.1rem;color:var(--go);font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-top:.4rem;}
+.h-loc{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:rgba(0,255,255,.5);margin-top:.5rem;letter-spacing:.08em;}
+.h-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.badge{background:rgba(0,255,255,.06);border:1px solid rgba(0,255,255,.18);color:rgba(0,255,255,.8);padding:.25rem .75rem;font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.08em;border-radius:2px;}
+.badge.gold{background:rgba(255,215,0,.06);border-color:rgba(255,215,0,.2);color:rgba(255,215,0,.85);}
+.badge.pu{background:rgba(155,89,182,.08);border-color:rgba(155,89,182,.25);color:rgba(200,150,255,.85);}
+
+/* ── SIDEBAR LAYOUT ── */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;padding:2rem 0;}
+@media(max-width:768px){.layout{grid-template-columns:1fr;}}
+
+/* ── SIDEBAR ── */
+.sidebar{}
+.info-box{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  overflow:hidden;margin-bottom:1.5rem;
+}
+.ib-head{
+  background:linear-gradient(135deg,rgba(0,255,255,.08),rgba(0,50,80,.5));
+  padding:.6rem 1rem;font-family:'Orbitron',monospace;font-size:.65rem;
+  font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cy);border-bottom:1px solid var(--border);
+}
+.ib-body{padding:1rem;}
+.ib-row{display:flex;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(0,255,255,.05);align-items:baseline;}
+.ib-row:last-child{border-bottom:none;}
+.ib-key{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:rgba(0,255,255,.45);text-transform:uppercase;min-width:70px;flex-shrink:0;}
+.ib-val{font-size:.85rem;color:#bcd8f0;line-height:1.4;}
+.ib-val strong{color:var(--cy);}
+.ib-val a{color:var(--cy);text-decoration:none;}
+.ib-val a:hover{text-decoration:underline;}
+
+.skill-bar-wrap{margin:.3rem 0;}
+.skill-bar-label{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:.65rem;color:rgba(0,255,255,.6);margin-bottom:.3rem;}
+.skill-bar-bg{background:rgba(0,255,255,.07);border-radius:1px;height:4px;overflow:hidden;}
+.skill-bar-fill{height:100%;border-radius:1px;background:linear-gradient(to right,var(--cy),rgba(0,255,255,.4));transition:width 1s ease;}
+
+/* ── MAIN CONTENT ── */
+.main{}
+
+.wiki-section{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  margin-bottom:1.5rem;overflow:hidden;
+}
+.ws-head{
+  background:linear-gradient(135deg,rgba(0,255,255,.07),rgba(0,30,60,.6));
+  padding:.7rem 1.2rem;display:flex;align-items:center;gap:.6rem;
+  border-bottom:1px solid var(--border);
+  font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--cy);
+}
+.ws-num{opacity:.4;font-size:.6rem;}
+.ws-body{padding:1.4rem 1.6rem;}
+
+/* paragraphs */
+.ws-body p{font-size:.95rem;line-height:1.8;color:rgba(188,216,240,.85);margin-bottom:1rem;}
+.ws-body p:last-child{margin-bottom:0;}
+.ws-body strong{color:#d0eaff;}
+
+/* Timeline */
+.timeline{position:relative;padding-left:1.5rem;}
+.timeline::before{content:'';position:absolute;left:.4rem;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--cy),rgba(0,255,255,.1));}
+.tl-item{position:relative;margin-bottom:1.5rem;}
+.tl-item::before{content:'◆';position:absolute;left:-1.7rem;top:.1rem;color:var(--cy);font-size:.55rem;}
+.tl-year{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--go);text-transform:uppercase;margin-bottom:.25rem;}
+.tl-title{font-weight:600;font-size:.95rem;color:#d0eaff;margin-bottom:.2rem;}
+.tl-desc{font-size:.85rem;color:rgba(188,216,240,.65);line-height:1.6;}
+
+/* Project table */
+.proj-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.proj-table th{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,255,255,.5);padding:.5rem .75rem;text-align:left;border-bottom:1px solid rgba(0,255,255,.12);}
+.proj-table td{padding:.65rem .75rem;border-bottom:1px solid rgba(0,255,255,.06);vertical-align:top;}
+.proj-table tr:last-child td{border-bottom:none;}
+.proj-table tr:hover td{background:rgba(0,255,255,.03);}
+.proj-icon{font-size:1.2rem;}
+.proj-name{color:#d0eaff;font-weight:600;}
+.proj-stack{color:rgba(0,255,255,.65);font-family:'Share Tech Mono',monospace;font-size:.7rem;}
+.proj-hl{color:rgba(255,215,0,.75);font-size:.78rem;}
+
+/* Edu cards */
+.edu-list{display:flex;flex-direction:column;gap:1rem;}
+.edu-item{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:rgba(0,255,255,.03);border:1px solid rgba(0,255,255,.08);border-radius:3px;}
+.edu-ico{font-size:1.6rem;flex-shrink:0;margin-top:.1rem;}
+.edu-deg{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;color:var(--cy);letter-spacing:.05em;margin-bottom:.2rem;}
+.edu-sch{font-size:.9rem;color:rgba(188,216,240,.8);}
+.edu-det{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:rgba(255,215,0,.65);margin-top:.2rem;}
+
+/* Mission bullets */
+.mission-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.mission-list li{display:flex;gap:.75rem;align-items:baseline;font-size:.9rem;color:rgba(188,216,240,.8);}
+.mission-list li::before{content:'▸';color:var(--cy);flex-shrink:0;font-size:.7rem;}
+.mission-list li strong{color:#d0eaff;}
+
+/* Language tags */
+.lang-list{display:flex;flex-wrap:wrap;gap:.5rem;}
+.lang-tag{background:rgba(0,255,255,.05);border:1px solid rgba(0,255,255,.15);color:rgba(0,255,255,.8);padding:.3rem .8rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;border-radius:2px;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:2rem 0;text-align:center;
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  letter-spacing:.15em;color:rgba(0,255,255,.2);text-transform:uppercase;
+  position:relative;z-index:1;
+}
+.f-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:1rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="h-inner">
+      <div class="avatar">🇲🇲</div>
+      <div class="h-info">
+        <p class="h-code">// Professional Profile — GitHub Wiki</p>
+        <h1 class="h-name">Moe <span>Kyaw Aung</span></h1>
+        <p class="h-role">Senior Android Developer · AI Engineer</p>
+        <p class="h-loc">📍 Tachileik, Shan State, Myanmar &nbsp;·&nbsp; 5+ Years Experience</p>
+        <div class="h-badges">
+          <span class="badge">Kotlin</span>
+          <span class="badge">Jetpack Compose</span>
+          <span class="badge gold">Three.js</span>
+          <span class="badge gold">Gemini API</span>
+          <span class="badge pu">Clean Architecture</span>
+          <span class="badge pu">MVVM</span>
+          <span class="badge">Myanmar 🇲🇲</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+  <!-- ══════════════════ SIDEBAR ══════════════════ -->
+  <aside class="sidebar">
+
+    <!-- Quick Info -->
+    <div class="info-box">
+      <div class="ib-head">⬡ Quick Info</div>
+      <div class="ib-body">
+        <div class="ib-row"><span class="ib-key">Name</span><span class="ib-val"><strong>Moe Kyaw Aung</strong></span></div>
+        <div class="ib-row"><span class="ib-key">Role</span><span class="ib-val">Sr. Android Dev</span></div>
+        <div class="ib-row"><span class="ib-key">Exp.</span><span class="ib-val"><strong>5+ Years</strong></span></div>
+        <div class="ib-row"><span class="ib-key">Location</span><span class="ib-val">Tachileik 🇲🇲</span></div>
+        <div class="ib-row"><span class="ib-key">Primary</span><span class="ib-val">Kotlin / Java</span></div>
+        <div class="ib-row"><span class="ib-key">Web</span><span class="ib-val">Three.js / JS</span></div>
+        <div class="ib-row"><span class="ib-key">AI</span><span class="ib-val">Gemini API</span></div>
+        <div class="ib-row"><span class="ib-key">GitHub</span><span class="ib-val"><a href="https://github.com/MoeKyawAung-code" target="_blank">MoeKyawAung-code</a></span></div>
+        <div class="ib-row"><span class="ib-key">Degree</span><span class="ib-val">B.Sc CS · B.A English</span></div>
+        <div class="ib-row"><span class="ib-key">Lang.</span><span class="ib-val">Myanmar · English</span></div>
+      </div>
+    </div>
+
+    <!-- Skill Proficiency -->
+    <div class="info-box">
+      <div class="ib-head">◈ Skill Proficiency</div>
+      <div class="ib-body">
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Kotlin / Java</span><span>95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Jetpack Compose</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>MVVM / Clean Arch</span><span>92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Firebase</span><span>85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Three.js / WebGL</span><span>80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Gemini AI</span><span>85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>React / JS</span><span>75%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>CSS Animations</span><span>88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="info-box">
+      <div class="ib-head">🌐 Languages</div>
+      <div class="ib-body">
+        <div class="lang-list">
+          <span class="lang-tag">🇲🇲 Burmese (Native)</span>
+          <span class="lang-tag">🇬🇧 English (Fluent)</span>
+          <span class="lang-tag">💻 Kotlin</span>
+          <span class="lang-tag">💻 JavaScript</span>
+          <span class="lang-tag">💻 Java</span>
+          <span class="lang-tag">💻 Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interests -->
+    <div class="info-box">
+      <div class="ib-head">★ Interests</div>
+      <div class="ib-body">
+        <div class="lang-list" style="flex-direction:column;gap:.35rem;margin-top:0;">
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">📱 Android Development</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">🤖 AI / LLM Integration</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">🌐 3D Web (Three.js)</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">🔐 Cybersecurity</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">📚 Tech Education (မြန်မာ)</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">🎨 UI / CSS Animation</span>
+          <span style="font-size:.82rem;color:rgba(188,216,240,.7);">⚡ Clean Code & Patterns</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════ MAIN ══════════════════ -->
+  <main class="main">
+
+    <!-- Professional Summary -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">01</span> Professional Summary</div>
+      <div class="ws-body">
+        <p>Moe Kyaw Aung is a <strong>Senior Android Developer</strong> based in Tachileik, Shan State, Myanmar, with over <strong>5 years of professional experience</strong> in mobile application development. He holds a B.Sc in Computer Science from the University of Computer Studies (Pathein) and a B.A in English from Pathein Distance University, giving him a rare dual strength in technical depth and bilingual communication.</p>
+        <p>His core expertise centers on <strong>Kotlin</strong>, <strong>Jetpack Compose</strong>, <strong>MVVM</strong>, and <strong>Clean Architecture</strong> — the modern Android stack — complemented by a growing portfolio of web and AI-powered applications using <strong>Three.js</strong>, <strong>React</strong>, and the <strong>Gemini API</strong>. He is recognized as a <strong>bilingual tech content creator</strong>, producing developer education material for the Burmese-speaking developer community.</p>
+        <p>Beyond technical proficiency, Moe maintains a distinctive creative identity: he builds <strong>self-contained single-file HTML applications</strong> deployable to GitHub Pages, features like animated profile READMEs with 4D themes, CSS-only scene animations, and AI translation tools — all reflecting a commitment to accessible, culturally grounded technology.</p>
+      </div>
+    </div>
+
+    <!-- Career Timeline -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">02</span> Career Timeline</div>
+      <div class="ws-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">Education · Pathein</div>
+            <div class="tl-title">University of Computer Studies, Pathein</div>
+            <div class="tl-desc">Completed B.Sc in Computer Science — foundations in algorithms, data structures, software engineering, and systems programming.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Parallel Study · Pathein</div>
+            <div class="tl-title">Pathein Distance University</div>
+            <div class="tl-desc">Completed B.A in English Language — developed bilingual communication skills enabling content creation for both English and Burmese audiences.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Early Career · Android</div>
+            <div class="tl-title">Android Developer — Java & Kotlin Foundation</div>
+            <div class="tl-desc">Began professional Android development. Mastered Java, transitioned to Kotlin. Built production applications with RESTful APIs, Firebase, and standard Android patterns.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Growth · Architecture</div>
+            <div class="tl-title">Senior Android Developer — MVVM & Clean Architecture</div>
+            <div class="tl-desc">Adopted modern architecture patterns: MVVM, Clean Architecture, Jetpack Compose, Hilt DI, Room DB, Retrofit, and Kotlin Coroutines + Flow.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Expansion · Web & AI</div>
+            <div class="tl-title">Full-Stack & AI Engineer</div>
+            <div class="tl-desc">Expanded into 3D web development with Three.js, React, and Gemini API integrations. Built AI-powered translator, CodeVerter, and interactive 3D applications.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Present · Tachileik 🇲🇲</div>
+            <div class="tl-title">Tech Creator & Educator</div>
+            <div class="tl-desc">Actively building and deploying projects to GitHub Pages. Creating bilingual developer education content for the Myanmar tech community. Maintaining multiple GitHub portfolios with 4D-animated themes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Projects -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">03</span> Key Projects</div>
+      <div class="ws-body">
+        <table class="proj-table">
+          <thead>
+            <tr><th>#</th><th>Project</th><th>Stack</th><th>Highlights</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="proj-icon">🌐</td><td><div class="proj-name">AI Multilingual Translator</div></td><td class="proj-stack">Gemini API · JS · Web Speech</td><td class="proj-hl">19 languages · Microphone · Self-contained</td></tr>
+            <tr><td class="proj-icon">🎲</td><td><div class="proj-name">3D Rubik's Cube</div></td><td class="proj-stack">Three.js · WebGL · CSS</td><td class="proj-hl">2×2–5×5 sizes · Swipe controls</td></tr>
+            <tr><td class="proj-icon">🔄</td><td><div class="proj-name">CodeVerter</div></td><td class="proj-stack">Gemini 2.0 Flash · HTML/JS</td><td class="proj-hl">30+ language code converter</td></tr>
+            <tr><td class="proj-icon">📊</td><td><div class="proj-name">Life in Weeks</div></td><td class="proj-stack">React · Dark Theme</td><td class="proj-hl">Bilingual EN/Myanmar · Visualization</td></tr>
+            <tr><td class="proj-icon">💕</td><td><div class="proj-name">Love Counter</div></td><td class="proj-stack">React · Tailwind</td><td class="proj-hl">EN/Myanmar toggle · Dark UI</td></tr>
+            <tr><td class="proj-icon">🏙️</td><td><div class="proj-name">Myanmar Cities</div></td><td class="proj-stack">HTML · CSS · JS</td><td class="proj-hl">Postcode directory · Myanmar data</td></tr>
+            <tr><td class="proj-icon">🐎</td><td><div class="proj-name">CSS Animation Suite</div></td><td class="proj-stack">Pure CSS</td><td class="proj-hl">9 animated scenes · Myanmar culture</td></tr>
+            <tr><td class="proj-icon">📚</td><td><div class="proj-name">Myanmar Dev Portal</div></td><td class="proj-stack">HTML · Burmese</td><td class="proj-hl">GitHub mobile guide · Termux</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">04</span> Education</div>
+      <div class="ws-body">
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="edu-ico">🖥️</div>
+            <div>
+              <div class="edu-deg">Bachelor of Science — Computer Science</div>
+              <div class="edu-sch">University of Computer Studies, Pathein</div>
+              <div class="edu-det">Pathein, Ayeyarwady Region, Myanmar · CS Major</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-ico">📖</div>
+            <div>
+              <div class="edu-deg">Bachelor of Arts — English Language</div>
+              <div class="edu-sch">Pathein Distance University</div>
+              <div class="edu-det">Pathein, Myanmar · English Studies · Bilingual Expertise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">05</span> Mission & Philosophy</div>
+      <div class="ws-body">
+        <p style="font-family:'Share Tech Mono',monospace;color:var(--cy);font-size:.85rem;padding:.8rem;background:rgba(0,255,255,.04);border-left:3px solid var(--cy);border-radius:2px;margin-bottom:1.2rem;">
+          "မြန်မာ developer တွေအတွက် quality tech education ဖန်တီးနေတဲ့ bilingual content creator တစ်ယောက်ဖြစ်သည်"
+        </p>
+        <ul class="mission-list">
+          <li><strong>Bilingual Education</strong> — Producing developer tutorials and guides in both Burmese and English, lowering the barrier to entry for Myanmar developers.</li>
+          <li><strong>Accessible Technology</strong> — Building self-contained, single-file HTML applications requiring no build tools — deployable directly to GitHub Pages via mobile browser.</li>
+          <li><strong>Cultural Identity</strong> — Integrating Myanmar cultural elements (language, landmarks, postcodes) into technical projects, celebrating Myanmar heritage in code.</li>
+          <li><strong>Clean Code Philosophy</strong> — Advocating MVVM, Clean Architecture, and modern Android patterns as the foundation for maintainable, scalable applications.</li>
+          <li><strong>AI-Forward Thinking</strong> — Early adopter of Gemini API for practical applications — translation, code conversion, and educational tools — making AI accessible to Burmese users.</li>
+          <li><strong>Open Source Contribution</strong> — Active contributor to the GitHub open source ecosystem, including contributions to awesome-selfhosted-data and community repositories.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tech Philosophy -->
+    <div class="wiki-section">
+      <div class="ws-head"><span class="ws-num">06</span> Technical Philosophy</div>
+      <div class="ws-body">
+        <p>Moe's technical approach is defined by a preference for <strong>dark-themed UIs</strong>, <strong>bilingual interfaces with language toggles</strong> (rather than separate language versions), and <strong>self-contained single-file deliverables</strong>. This philosophy reflects practical constraints of mobile-first development in Myanmar while producing universally beautiful results.</p>
+        <p>On the Android side, he advocates Clean Architecture with strict separation of concerns — domain, data, and presentation layers — using Hilt for dependency injection, Kotlin Flow for reactive streams, and Jetpack Compose for declarative UI. On the web side, he gravitates toward Three.js for 3D/particle backgrounds, glassmorphism cards, scroll-reveal effects, and custom cursors — often delivering the entire experience in a single deployable HTML file.</p>
+        <p>A recurring theme across all his work is the belief that <strong>quality should not require complexity</strong> — a well-crafted single HTML file can deliver a richer experience than bloated frameworks, and a well-written README can showcase a developer's identity as powerfully as any portfolio site.</p>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /.layout -->
+</div><!-- /.wrap -->
+
+<footer>
+  <div class="wrap">
+    <div class="f-inner">
+      <span>MOE KYAW AUNG — PROFESSIONAL PROFILE WIKI</span>
+      <span>TACHILEIK, MYANMAR 🇲🇲</span>
+      <span>GITHUB.COM/MOEKYAWAUNG-CODE</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
